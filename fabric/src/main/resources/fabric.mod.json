@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "autowhitelist",
+  "version": "${version}",
+  "name": "autowhitelist",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/autowhitelist/icon.png",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-datagen": [
+      "org.miendert.autowhitelist.client.AutowhitelistDataGenerator"
+    ],
+    "main": [
+      "org.miendert.autowhitelist.Autowhitelist"
+    ]
+  },
+  "mixins": [
+    "autowhitelist.mixins.json",
+    {
+      "config": "autowhitelist.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}

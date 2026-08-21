@@ -1,7 +1,5 @@
 package org.miendert.autowhitelist;
 
-import com.opencsv.CSVReader;
-import com.opencsv.exceptions.CsvValidationException;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
@@ -11,25 +9,16 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import java.io.File;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.net.MalformedURLException;
 import java.net.URI;
-import java.net.URL;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.jspecify.annotations.NonNull;
+import org.miendert.autowhitelist.loaderStrategy.PaperStrategy;
 import org.miendert.localize.Localize;
-
-import java.time.Duration;
 import java.util.*;
 
 public final class Autowhitelist extends JavaPlugin implements CommandExecutor {
-    HttpClient client = HttpClient.newHttpClient();
-    ObjectMapper mapper = new ObjectMapper();
     Localize localize;
+   CSVparser parser = new CSVparser(new PaperStrategy(this, localize));
+   MojangAPIHandler mojangAPIHandler = new MojangAPIHandler(new PaperStrategy(this, localize));
 
     Map<String, Boolean> fetchedPlayers = new HashMap<>();
 
@@ -120,78 +109,16 @@ public final class Autowhitelist extends JavaPlugin implements CommandExecutor {
         return true;
     }
 
-    public String getPremiumUUID(String nickname){
-        try {
-            HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create("https://api.mojang.com/minecraft/profile/lookup/name/" + nickname))
-                    .timeout(Duration.ofSeconds(3))
-                    .GET()
-                    .header("Accept", "application/json")
-                    .build();
-            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-
-            if(response.statusCode() == 404 || response.statusCode()==204){
-                return null;
-            }
-            if(response.statusCode() == 200){
-                UUIDpost post = mapper.readValue(response.body(), UUIDpost.class);
-                String rawUuid = post.getId();
-                return rawUuid.replaceAll("(\\w{8})(\\w{4})(\\w{4})(\\w{4})(\\w{12})", "$1-$2-$3-$4-$5");
-            } else {
-                getLogger().warning(localize.getText("apiunknown") + response.statusCode());
-            }
-        } catch (
-               IOException | IllegalArgumentException | InterruptedException e) {
-           getLogger().warning(localize.getText("apierror") + e.getMessage());
-        }
-        return null;
-    }
-
-    public List<String> parseCSV(URI tableAddress){
-        URL url ;
-        List<String> processedStrings = new ArrayList<>();
-
-        try {
-            url = tableAddress.toURL();
-        } catch (MalformedURLException e) {
-            getLogger().warning(localize.getText("urlexception") + e.getMessage());
-            return null;
-        }
-
-        try(CSVReader reader = new CSVReader(new InputStreamReader(url.openStream()))){
-            String[] header = reader.readNext();
-            String[] line = reader.readNext();
-
-            while(line!= null){
-                if(line.length < 2){
-                    line=reader.readNext();
-                    continue;
-                }
-
-                String name = line[1].toLowerCase();
-                processedStrings.add(name);
-                line=reader.readNext();
-            }
-            return processedStrings;
-
-        }catch (IOException e){
-            getLogger().warning(localize.getText("ioexception") + e.getMessage());
-            return null;
-        } catch (CsvValidationException e) {
-            getLogger().warning(localize.getText("csvexception") + e.getMessage());
-            return null;
-        }
-    }
 
     public void fetchWhitelist(boolean showAlreadyAdded) {
         List<String> collectedNames = getNicknames(Bukkit.getWhitelistedPlayers());
-        List<String> processedStrings = parseCSV(uri);
+        List<String> processedStrings = parser.parseCSV(uri);
 
         if(processedStrings==null) return;
 
         for(String name : processedStrings) {
 
-            String playerUUID = getPremiumUUID(name);
+            String playerUUID = mojangAPIHandler.getPremiumUUID(name);
 
             if (collectedNames.contains(name)) {
                 if (showAlreadyAdded) {
