@@ -1,0 +1,23 @@
+warning:
+  urlexception: "URL error: "
+  csvvalidationexception: "CSV validation error: "
+  api: {
+    errorconnecting: "Error connecting to the Mojang API: ",
+    unknownreturncode: "Mojang API returned: "
+  }
+  ioexception: "IOexception: "
+info:
+  startfetching: "Started fetching players"
+  commandusage: "Use /autowhitelist fetch to fetch players \n /autowhitelist locale [langcode] to change plugin language"
+  langreloaded: "Successfully changed language"
+  user: {
+    addedaspremium: " was added to the whitelist as a premium user!",
+    added: " was added to the whitelist!",
+    alreadyinwhitelist: " is already already in the whitelist!"
+  }
+  finishedfetching: "Finished fetching players"
+error:
+  langerror: "An error occurred while setting language: "
+  localealreadyset: "Selected locale already is set"
+  unknownlocale: "Selected locale is not defined"
+

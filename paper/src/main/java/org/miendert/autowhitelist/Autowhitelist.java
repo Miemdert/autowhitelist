@@ -32,10 +32,7 @@ public final class Autowhitelist extends JavaPlugin implements CommandExecutor {
         if(!getDataFolder().exists()) {
             getDataFolder().mkdir();
         }
-
-        if(!new File(getDataFolder(), "locales").exists()) {
-            new File(getDataFolder(), "locales").mkdir();
-        }
+        saveResource("locales/en.yml", true);
 
         localize = Localize.newBuilder()
                 .setLocale("en")
