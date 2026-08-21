@@ -17,14 +17,14 @@ import java.util.*;
 
 public final class Autowhitelist extends JavaPlugin implements CommandExecutor {
     Localize localize;
-   CSVparser parser = new CSVparser(new PaperStrategy(this, localize));
-   MojangAPIHandler mojangAPIHandler = new MojangAPIHandler(new PaperStrategy(this, localize));
+   CSVparser parser;
+   MojangAPIHandler mojangAPIHandler;
 
     Map<String, Boolean> fetchedPlayers = new HashMap<>();
 
     //Insert link to your spreadsheet here
 
-    URI uri = URI.create("");
+    URI uri = URI.create("https://docs.google.com/spreadsheets/d/1_6aSyAaOrfF-cnEIAF2wufbKETTWzqdLDtdXoRzXXiY/export?format=csv&gid=781607805");
 
     @Override
     public void onEnable() {
@@ -61,6 +61,10 @@ public final class Autowhitelist extends JavaPlugin implements CommandExecutor {
        if(getCommand("autowhitelist") !=null) {
             getCommand("autowhitelist").setExecutor(this);
         }
+
+        parser = new CSVparser(new PaperStrategy(this, localize));
+        mojangAPIHandler = new MojangAPIHandler(new PaperStrategy(this, localize));
+
         startTask();
     }
 
