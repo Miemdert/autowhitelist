@@ -6,7 +6,7 @@ plugins {
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:${property("paper_version")}")
-    implementation("org.miendert.localize.Localize:lclz:1.0-SNAPSHOT")
+    implementation("org.miendert.localize.Localize:lclz:1.1")
     implementation(project(":common"))
 }
 
