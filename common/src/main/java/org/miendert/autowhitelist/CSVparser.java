@@ -2,6 +2,7 @@ package org.miendert.autowhitelist;
 
 import com.opencsv.CSVReader;
 import com.opencsv.exceptions.CsvValidationException;
+import org.miendert.autowhitelist.loaderStrategy.LoggerStates;
 import org.miendert.autowhitelist.loaderStrategy.loaderStrategy;
 
 import java.io.IOException;
@@ -26,7 +27,7 @@ public class CSVparser {
         try {
             url = tableAddress.toURL();
         } catch (MalformedURLException e) {
-            loader.printLog(loader.getLocalisedText("urlexception"));
+            loader.printLog(loader.getLocalisedText("urlexception"), LoggerStates.ERROR);
             return null;
         }
 
@@ -47,10 +48,10 @@ public class CSVparser {
             return processedStrings;
 
         }catch (IOException e){
-            loader.printLog(loader.getLocalisedText("ioexception"));
+            loader.printLog(loader.getLocalisedText("ioexception"), LoggerStates.ERROR);
             return null;
         } catch (CsvValidationException e) {
-            loader.printLog(loader.getLocalisedText("csvexception"));
+            loader.printLog(loader.getLocalisedText("csvexception"), LoggerStates.ERROR);
             return null;
         }
     }

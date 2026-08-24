@@ -1,6 +1,7 @@
 package org.miendert.autowhitelist;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.miendert.autowhitelist.loaderStrategy.LoggerStates;
 import org.miendert.autowhitelist.loaderStrategy.loaderStrategy;
 
 import java.io.IOException;
@@ -38,11 +39,11 @@ public class MojangAPIHandler {
                 String rawUuid = post.getId();
                 return rawUuid.replaceAll("(\\w{8})(\\w{4})(\\w{4})(\\w{4})(\\w{12})", "$1-$2-$3-$4-$5");
             } else {
-                loader.printLog(loader.getLocalisedText("apiunknown") + response.statusCode());
+                loader.printLog(loader.getLocalisedText("apiunknown") + response.statusCode(), LoggerStates.WARN);
             }
         } catch (
                 IOException | IllegalArgumentException | InterruptedException e) {
-            loader.printLog(loader.getLocalisedText("apierror") + e.getMessage());
+            loader.printLog(loader.getLocalisedText("apierror") + e.getMessage(), LoggerStates.ERROR);
         }
         return null;
     }

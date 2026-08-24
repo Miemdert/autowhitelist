@@ -24,7 +24,7 @@ public final class Autowhitelist extends JavaPlugin implements CommandExecutor {
 
     //Insert link to your spreadsheet here
 
-    URI uri = URI.create("https://docs.google.com/spreadsheets/d/1_6aSyAaOrfF-cnEIAF2wufbKETTWzqdLDtdXoRzXXiY/export?format=csv&gid=781607805");
+    URI uri = URI.create("");
 
     @Override
     public void onEnable() {
@@ -41,7 +41,7 @@ public final class Autowhitelist extends JavaPlugin implements CommandExecutor {
                 .addReplacement("usage","info.commandusage")
                 .addReplacement("sfetch","info.startfetching")
                 .addReplacement("lreloaded","info.langreloaded")
-                .addReplacement("laset","error.langerror")
+                .addReplacement("laerror","error.langerror")
                 .addReplacement("ul", "error.unknownlocale")
                 .addReplacement("laset", "error.localealreadyset")
                 .addReplacement("ffetch","info.finishedfetching")

@@ -40,6 +40,8 @@ dependencies {
     implementation("com.opencsv:opencsv:5.12.0")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.17.0")
     implementation("net.fabricmc.fabric-api:fabric-api:${project.property("fabric_version")}")
+    implementation("org.miendert.localize.Localize:lclzfabric:1.1")
+    implementation(project(":common"))
 }
 
 tasks {
